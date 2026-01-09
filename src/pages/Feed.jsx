@@ -11,7 +11,7 @@ export default function Feed() {
 
   async function loadPosts() {
     try {
-      const res = await API.get("/post/");//its was ("/posts/")
+      const res = await API.get("/posts/");//its was ("/posts/")
       setPosts(res.data.result);
     } catch (err) {
       console.log(err);

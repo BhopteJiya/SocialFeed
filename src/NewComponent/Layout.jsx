@@ -9,7 +9,7 @@ export default function Layout() {
 
 
   return (
-    <div className=" min-w-screen min-h-screen bg-slate-300">
+    <div className=" min-w-screen min-h-screen   bg-gradient-to-r from-gray-800 via-slate-900 to-amber-800">
 
       {/* NAVBAR */}
          <Navbar onMenuClick={() => setSidebarOpen(true)} />

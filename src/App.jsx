@@ -15,6 +15,7 @@ import Profile from "./pages/Profile";
 import LogoutPage from "./pages/LogoutPage";
 import FriendsPage from "./pages/FriendsPage";
 import Messages from "./pages/Messages";
+import { Toaster } from "react-hot-toast";
 
 import VideoCallModal from "./components/VideoCallModal";
 import Nortification from "./NewComponent/Nortification";
@@ -61,6 +62,7 @@ export default function App() {
   return (
     <div className=" ">
     
+     <Toaster position="top-right" />
       {/*  GLOBAL CALL MODAL (Always Mounted) */}
       <VideoCallModal
         open={callModalOpen}

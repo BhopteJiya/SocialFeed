@@ -4,9 +4,9 @@ import { FaUserFriends, FaEnvelope } from "react-icons/fa";
 import API from "../api";
 import { socket } from "../socket";
 import { FaBars } from "react-icons/fa";
+import toast from "react-hot-toast";
 
-
-export default function Navbar({onMenuClick}) {
+export default function Navbar({onMenuClick}){
   const navigate = useNavigate();
   const [unreadTotal, setUnreadTotal] = useState(0);
   const [requestsCount, setRequestsCount] = useState(0);
@@ -59,6 +59,12 @@ export default function Navbar({onMenuClick}) {
         setUnreadTotal((prev) => prev + 1);
       }
     });
+
+     socket.on("friend-request", (data) => {
+    // 🔔 toast
+    toast.success(
+      `${data.fromUser.firstName} sent you a friend request`
+    );})
 
     // If messages are seen in chat window
     socket.on("message-seen", () => loadUnread());

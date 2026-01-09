@@ -1,6 +1,8 @@
 import { NavLink } from "react-router-dom";
 import CloseIcon from "@mui/icons-material/Close";
 import { Logout } from "./Logout";
+import { useState } from "react";
+
 
 const menuItems = [
   { name: "Home", path: "/feed" },
@@ -8,11 +10,20 @@ const menuItems = [
   { name: "Messages", path: "/messages" },
   { name: "Friends", path: "/friends" },
   { name: "Profile", path: "/profile" },
-  { name: "Nortification", path: "/Nortification" },
+  { name: "Nortification", path: "/nortification" },
 
 ];
 
-export default function Sidebar({ open, onClose }) {
+export default function Sidebar({ 
+  open, 
+  onClose, 
+ 
+  }) {
+
+const [requestAlert, setRequestAlert] = useState(false);
+const [requestMessage, setRequestMessage] = useState("");
+
+
   return (
     <>
       {/* OVERLAY (Mobile) */}

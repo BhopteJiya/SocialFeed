@@ -5,6 +5,7 @@ import AirplaneAnimation from "../NewComponent/AirplaneAnimation";
 import TextField from "@mui/material/TextField";
 import Button from "@mui/material/Button";
 import Navbar from "../components/Navbar";
+import LoginImageSection from "../NewComponent/ImageSlider";
 
 export default function Login() {
   const navigate = useNavigate();
@@ -36,23 +37,15 @@ export default function Login() {
   <AirplaneAnimation />
 
   {/*  MAIN CARD */}
-  <div className="relative w-full max-w-5xl bg-white rounded-2xl shadow-2xl overflow-hidden">
+  <div className="relative w-full max-w-3xl bg-white rounded-2xl shadow-2xl overflow-hidden">
 
     <div className="flex flex-col md:flex-row ">
 
       {/*  IMAGE SECTION */}
-     <div className=" relative  md:w-1/2 bg-blue-50 flex flex-col items-center justify-center p-6 space-y-4">
-  <h1 className="absolute text-start text-center text-lg md:text-xl font-semibold   bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500
-               bg-clip-text text-transparent ">
-    More than just a feed — it’s <br />your space to laugh,<br /> share, inspire, and belong
-  </h1>
-
-  <img
-    src="/loginpage.jpg"
-    alt="Login"
-    className="w-full max-w-sm object-cover"
-    />
+    <div className="md:w-1/2 bg-blue-50 flex items-center justify-center ">
+  <LoginImageSection></LoginImageSection>
 </div>
+
 
 
       {/*  FORM SECTION */}
