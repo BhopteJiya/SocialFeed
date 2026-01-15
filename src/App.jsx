@@ -19,6 +19,7 @@ import { Toaster } from "react-hot-toast";
 
 import VideoCallModal from "./components/VideoCallModal";
 import Nortification from "./NewComponent/Nortification";
+import ExploreMap from "./NewComponent/ExploreMap";
 
 function PrivateRoute({ children }) {
   const token = localStorage.getItem("token");
@@ -100,6 +101,8 @@ export default function App() {
     <Route path="/nortification" element={<Nortification />} />
     <Route path="/friends" element={<FriendsPage />} />
     <Route path="/create" element={<CreatePost />} />
+    <Route path="/exploremap" element={<ExploreMap />} />
+
     <Route path="/posts/:id" element={<PostDetail />} />
     <Route path="/posts/:id/edit" element={<EditPost />} />
   </Route>

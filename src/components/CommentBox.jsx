@@ -60,7 +60,7 @@ export default function CommentBox({ comment, refresh, level = 0 }) {
 
             {/* Reply btn */}
             <button
-              className="text-blue-600"
+              className="text-black"
               onClick={() => setReplyOpen(!replyOpen)}
             >
               Reply
@@ -86,7 +86,7 @@ export default function CommentBox({ comment, refresh, level = 0 }) {
               />
               <button
                 onClick={sendReply}
-                className="bg-blue-600 text-white px-3 py-1 rounded"
+                className="bg-black text-white px-3 py-1 rounded"
               >
                 Reply
               </button>

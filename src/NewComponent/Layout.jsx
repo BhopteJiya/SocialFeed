@@ -9,24 +9,30 @@ export default function Layout() {
 
 
   return (
-    <div className=" min-w-screen min-h-screen   bg-gradient-to-r from-gray-800 via-slate-900 to-amber-800">
+   <div className=" ">
+      <div className="bg"></div>
+  <div className="bg bg2"></div>
+  <div className="bg bg3"></div>
 
-      {/* NAVBAR */}
-         <Navbar onMenuClick={() => setSidebarOpen(true)} />
 
-      <div className="flex">
+  {/* NAVBAR */}
+  <Navbar onMenuClick={() => setSidebarOpen(true)} />
 
-        {/* SIDEBAR (ALWAYS SAME) */}
-        <aside className="hidden md:block w-64 fixed top-16 left-0 h-[calc(100vh-4rem)] bg-white border-r">
-          <Sidebar />
-        </aside>
+  <div className="flex">
 
-        {/* PAGE CONTENT */}
-        <main className="flex-1 md:ml-64 p-4">
-          <Outlet />
-        </main>
+  {/* SIDEBAR */}
+  <aside className="hidden md:block w-64 fixed top-12 left-0 h-[calc(100vh-4rem)] bg-white border-r z-40">
+    <Sidebar />
+  </aside>
 
-      </div>
-    </div>
+  {/* MAIN CONTENT */}
+  <main className="flex-1 p-4 md:ml-64">
+    <Outlet />
+  </main>
+
+</div>
+
+</div>
+
   );
 }

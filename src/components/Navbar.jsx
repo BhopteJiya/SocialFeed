@@ -43,47 +43,32 @@ export default function Navbar({onMenuClick}){
   // INITIAL LOAD + SOCKET SETUP
   // ------------------------------
   useEffect(() => {
-    if (!token) return;
+  if (!token || !myId) return;
 
-    // Load initial data
-    loadUnread();
-    loadRequests();
-
-    // Connect socket
+  if (!socket.connected) {
+    socket.auth = { token }; // ✅ REQUIRED
     socket.connect();
-    socket.emit("user-online", myId);
+  }
 
-    // Real-time unread message increment
-    socket.on("receive-message", (msg) => {
-      if (String(msg.receiver) === String(myId)) {
-        setUnreadTotal((prev) => prev + 1);
-      }
-    });
+  socket.emit("user-online", myId);
 
-     socket.on("friend-request", (data) => {
-    // 🔔 toast
-    toast.success(
-      `${data.fromUser.firstName} sent you a friend request`
-    );})
+  socket.on("friend-request", (data) => {
+    toast.success(`${data.fromUser.firstName} sent you a friend request`);
 
-    // If messages are seen in chat window
-    socket.on("message-seen", () => loadUnread());
+    const prev = Number(localStorage.getItem("notificationCount") || 0);
+    localStorage.setItem("notificationCount", prev + 1);
 
-    // Optional: whenever socket connects, reload unread
-    socket.on("connect", loadUnread);
+    window.dispatchEvent(new Event("notification-update"));
+  });
 
-    // Poll every 5 sec as backup
-    const interval = setInterval(loadUnread, 5000);
+  return () => {
+    socket.off("friend-request");
+  };
+}, [token, myId]);
 
-    return () => {
-      clearInterval(interval);
-      socket.off("receive-message");
-      socket.off("message-seen");
-    };
-  }, [token, myId]);
 
   return (
-    <nav className="bg-white shadow-sm sticky top-0 z-50 w-full">
+    <nav className=" bg-white shadow-sm sticky top-0 z-50 w-full">
       <div className="max-w-4xl mx-auto mx-2  py-3 flex justify-between items-center">
 
         {/* LOGO */}

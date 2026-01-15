@@ -8,6 +8,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/pagination";
 import { Pagination } from "swiper/modules";
+import toast from "react-hot-toast";
 
 export default function PostDetail() {
   const { id } = useParams();
@@ -45,18 +46,21 @@ export default function PostDetail() {
 
     try {
       await API.delete(`/posts/${post._id}`);
-      alert("Post deleted!");
+      toast.success("Post deleted!");
       navigate("/");
     } catch (err) {
       console.log(err);
-      alert("Failed to delete post");
+      toast.info("Failed to delete post");
     }
   }
 
   if (!post) return <p className="text-center mt-6">Loading...</p>;
 
   return (
-    <div className="mt-6 space-y-6">
+    <div className="flex items-center justify-center" >
+
+ 
+    <div className="  mt-6 max-w-xl  space-y-6">
 
       {/* Post Container */}
       <div className="bg-white p-4 rounded shadow">
@@ -138,7 +142,7 @@ export default function PostDetail() {
           value={content}
           onChange={(e) => setContent(e.target.value)}
         />
-        <button className="bg-blue-600 text-white px-4 rounded">
+        <button className="bg-black text-white px-4 rounded">
           Send
         </button>
       </form>
@@ -149,6 +153,7 @@ export default function PostDetail() {
           <CommentBox key={c._id} comment={c} refresh={loadComments} />
         ))}
       </div>
+         </div>
     </div>
   );
 }

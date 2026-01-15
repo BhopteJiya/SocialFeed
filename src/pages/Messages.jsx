@@ -54,7 +54,7 @@ export default function Messages() {
   // UI
   // ---------------------------------------------
   return (
-    <div className="flex max-w-6xl mx-auto mt-6 gap-4 px-4">
+    <div className=" flex max-w-5xl   mx-auto mt-6 gap-4 px-4">
 
       {/* LEFT SIDEBAR */}
       <div className="w-1/3 bg-white shadow rounded p-3 h-[80vh] overflow-y-auto">
